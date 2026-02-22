@@ -77,9 +77,8 @@ bool areSimilar(const char* word1, const char* word2) {
             longLen = len1;
         }
 
-        // Проверяем, отличается ли длинное добавлением 'e' или 's' в конец
         if (longLen == shortLen + 1) {
-            // Сравниваем начало
+            // сравниваем начало
             bool prefixMatch = true;
             for (int i = 0; i < shortLen; i++) {
                 if (shortWord[i] != longWord[i]) {
@@ -108,7 +107,7 @@ struct DSU {
 
     int find(int x) {
         while (parent[x] != x) {
-            parent[x] = parent[parent[x]]; // Частичная компрессия
+            parent[x] = parent[parent[x]]; // частичная компрессия
             x = parent[x];
         }
         return x;
@@ -127,7 +126,7 @@ int main() {
     // Чтение K
     int K;
     std::cin >> K;
-    std::cin.ignore(); // Игонр перевод строки после K
+    std::cin.ignore(); // игнор перевод строки после K
 
 
     Word words[MAX_WORDS];
